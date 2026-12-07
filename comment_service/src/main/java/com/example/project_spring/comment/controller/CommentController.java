@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.example.project_spring.comment.dto.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -21,6 +22,13 @@ public class CommentController {
         this.commentService = commentService;
         this.postService = postService;
         this.commentMapper = commentMapper;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<CommentCollectionDto>> getComments(@PathVariable UUID postId) {
+        return postService.findById(postId)
+                .map(post -> ResponseEntity.ok(commentMapper.toCollectionDtoList(commentService.findByPost(post))))
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping

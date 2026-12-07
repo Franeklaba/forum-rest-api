@@ -1,5 +1,6 @@
 package com.example.project_spring.post.controller;
 
+import com.example.project_spring.post.dto.PostCollectionDto;
 import com.example.project_spring.post.dto.PostCreateUpdateDto;
 import com.example.project_spring.post.dto.PostDto;
 import com.example.project_spring.post.entity.Post;
@@ -9,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -20,6 +22,11 @@ public class PostController {
     public PostController(PostService postService, PostMapper postMapper) {
         this.postService = postService;
         this.postMapper = postMapper;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<PostCollectionDto>> getPosts() {
+        return ResponseEntity.ok(postMapper.toCollectionDtoList(postService.findAll()));
     }
 
     @PostMapping

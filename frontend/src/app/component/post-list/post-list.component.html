@@ -1,1 +1,29 @@
-<p>post-list works!</p>
+<article class="post-list">
+  <header class="post-list__header">
+    <h2>Posts</h2>
+    <a class="btn btn--primary" [routerLink]="['/posts/new']">Add post</a>
+  </header>
+
+  <table class="post-list__table" *ngIf="posts.length > 0; else noPosts">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let post of posts">
+        <td>{{ post.title }}</td>
+        <td class="post-list__actions">
+          <a [routerLink]="['/posts', post.postId]">View</a>
+          <a [routerLink]="['/posts', post.postId, 'edit']">Edit</a>
+          <button type="button" class="btn btn--danger" (click)="onDelete(post)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noPosts>
+    <p>No posts found.</p>
+  </ng-template>
+</article>
