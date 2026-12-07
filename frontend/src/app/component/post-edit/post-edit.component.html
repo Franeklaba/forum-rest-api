@@ -1,1 +1,34 @@
-<p>post-edit works!</p>
+<article class="post-edit" *ngIf="post">
+  <header class="post-edit__header">
+    <h2>Edit post</h2>
+  </header>
+
+  <form class="post-edit__form" #form="ngForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input
+        id="title"
+        name="title"
+        type="text"
+        [(ngModel)]="post.title"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="content">Content</label>
+      <textarea
+        id="content"
+        name="content"
+        rows="5"
+        [(ngModel)]="post.content"
+        required
+      ></textarea>
+    </div>
+
+    <div class="post-edit__actions">
+      <button type="submit" class="btn btn--primary" [disabled]="form.invalid">Update</button>
+      <a class="btn btn--secondary" [routerLink]="['/posts']">Cancel</a>
+    </div>
+  </form>
+</article>

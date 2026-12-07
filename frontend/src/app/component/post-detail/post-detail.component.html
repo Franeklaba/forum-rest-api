@@ -1,1 +1,44 @@
-<p>post-detail works!</p>
+<article class="post-detail" *ngIf="post">
+  <header class="post-detail__header">
+    <h2>{{ post.title }}</h2>
+    <div class="post-detail__nav">
+      <a class="btn btn--secondary" [routerLink]="['/posts']">Back to posts</a>
+      <a class="btn btn--primary" [routerLink]="['/posts', post.postId, 'edit']">Edit post</a>
+    </div>
+  </header>
+
+  <section class="post-detail__info">
+    <p class="post-detail__meta"><strong>ID:</strong> {{ post.postId }}</p>
+    <p class="post-detail__content">{{ post.content }}</p>
+  </section>
+
+  <section class="post-detail__comments">
+    <header class="post-detail__comments-header">
+      <h3>Comments</h3>
+      <a class="btn btn--primary" [routerLink]="['/posts', post.postId, 'comments', 'new']">Add comment</a>
+    </header>
+
+    <table class="comments-table" *ngIf="comments.length > 0; else noComments">
+      <thead>
+        <tr>
+          <th>Author</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let comment of comments">
+          <td>{{ comment.authorName }}</td>
+          <td class="comments-table__actions">
+            <a [routerLink]="['/posts', post.postId, 'comments', comment.commentId]">View</a>
+            <a [routerLink]="['/posts', post.postId, 'comments', comment.commentId, 'edit']">Edit</a>
+            <button type="button" class="btn btn--danger" (click)="onDeleteComment(comment)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #noComments>
+      <p>No comments yet.</p>
+    </ng-template>
+  </section>
+</article>

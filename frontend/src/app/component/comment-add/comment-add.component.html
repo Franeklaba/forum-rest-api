@@ -1,1 +1,34 @@
-<p>comment-add works!</p>
+<article class="comment-add" *ngIf="postId">
+  <header class="comment-add__header">
+    <h2>Add comment</h2>
+  </header>
+
+  <form class="comment-add__form" #form="ngForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="authorName">Author</label>
+      <input
+        id="authorName"
+        name="authorName"
+        type="text"
+        [(ngModel)]="comment.authorName"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="content">Content</label>
+      <textarea
+        id="content"
+        name="content"
+        rows="5"
+        [(ngModel)]="comment.content"
+        required
+      ></textarea>
+    </div>
+
+    <div class="comment-add__actions">
+      <button type="submit" class="btn btn--primary" [disabled]="form.invalid">Create</button>
+      <a class="btn btn--secondary" [routerLink]="['/posts', postId]">Cancel</a>
+    </div>
+  </form>
+</article>
