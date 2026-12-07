@@ -1,1 +1,19 @@
-<p>comment-detail works!</p>
+<article class="comment-detail" *ngIf="comment && postId">
+  <header class="comment-detail__header">
+    <h2>Comment details</h2>
+    <div class="comment-detail__nav">
+      <a class="btn btn--secondary" [routerLink]="['/posts', postId]">Back to post</a>
+      <a class="btn btn--primary" [routerLink]="['/posts', postId, 'comments', comment.commentId, 'edit']">Edit comment</a>
+    </div>
+  </header>
+
+  <section class="comment-detail__info">
+    <p class="comment-detail__meta"><strong>Comment ID:</strong> {{ comment.commentId }}</p>
+    <p class="comment-detail__meta"><strong>Post ID:</strong> {{ postId }}</p>
+    <p class="comment-detail__meta"><strong>Author:</strong> {{ comment.authorName }}</p>
+    <div class="comment-detail__content">
+      <strong>Content:</strong>
+      <p>{{ comment.content }}</p>
+    </div>
+  </section>
+</article>
